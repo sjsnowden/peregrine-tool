@@ -21,6 +21,7 @@ test:
 
 mllib: theory
 	dune build
+	dune runtest
 .PHONY: mllib
 
 hs-lib: theory

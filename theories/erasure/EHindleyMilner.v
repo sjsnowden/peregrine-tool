@@ -284,10 +284,15 @@ Fixpoint mem_nat (n : nat) (l : list nat) : bool :=
   | m :: l' => if Nat.eqb n m then true else mem_nat n l'
   end.
 
+(** Share the deduplicated tail: recomputing it for membership and the
+    result makes extracted inference exponential. Keep the last occurrence
+    order because generalization uses it to number type variables. *)
 Fixpoint dedup_nat (l : list nat) : list nat :=
   match l with
   | [] => []
-  | n :: l' => if mem_nat n (dedup_nat l') then dedup_nat l' else n :: dedup_nat l'
+  | n :: l' =>
+      let tail := dedup_nat l' in
+      if mem_nat n tail then tail else n :: tail
   end.
 
 Fixpoint idx_nat (n : nat) (l : list nat) : nat :=
